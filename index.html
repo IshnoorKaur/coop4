@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Co-op Work Term Report — Ishnoor Kaur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream:     #f5f0e8;
+      --cream2:    #ede7d9;
+      --green:     #1a3a2a;
+      --green-mid: #2d5c42;
+      --terra:     #c4562a;
+      --terra-lt:  #e8795a;
+      --ink:       #1c1c1c;
+      --ink-60:    rgba(28,28,28,0.6);
+      --ink-30:    rgba(28,28,28,0.3);
+      --ink-10:    rgba(28,28,28,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.6;
+    }
+
+    .font-display   { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; }
+    .font-editorial { font-family: 'Cormorant Garamond', serif; }
+
+    .label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terra);
+    }
+
+    .rule      { border: none; border-top: 1px solid var(--ink-30); margin: 1.5rem 0; }
+    .rule-v    { border: none; border-top: 3px solid var(--green); display: inline-block; }
+
+    .card {
+      background: var(--cream2);
+      border: 1px solid var(--ink-10);
+      border-radius: 4px;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .card:hover {
+      box-shadow: 4px 4px 0px var(--green);
+      transform: translate(-2px, -2px);
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--green);
+      color: var(--cream);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 2px;
+    }
+    .tag-outline {
+      display: inline-block;
+      border: 1.5px solid var(--green);
+      color: var(--green);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 2px;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4.5rem;
+      line-height: 1;
+      color: var(--green);
+    }
+
+    .pull-quote {
+      border-left: 3px solid var(--terra);
+      padding-left: 1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink-60);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5.5rem;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--green);
+      padding: 0 2rem;
+      user-select: none;
+    }
+
+    .topnav { background: var(--green); }
+    .topnav a {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .topnav a:hover { color: #f5f0e8; }
+
+    .goal-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--terra);
+      opacity: 0.35;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--cream2); }
+    ::-webkit-scrollbar-thumb { background: var(--green); }
+
+    .footer-band { background: var(--green); color: #f5f0e8; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .anim-1 { animation: fadeUp 0.8s ease 0.1s both; }
+    .anim-2 { animation: fadeUp 0.8s ease 0.3s both; }
+    .anim-3 { animation: fadeUp 0.8s ease 0.5s both; }
+    .anim-4 { animation: fadeUp 0.8s ease 0.7s both; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAV -->
+  <nav class="topnav sticky top-0 z-50 flex items-center justify-between px-6 sm:px-12 py-3">
+    <span class="font-display text-base tracking-widest" style="color:#f5f0e8">Ishnoor Kaur</span>
+    <div class="hidden sm:flex gap-8">
+      <a href="#employer">Employer</a>
+      <a href="#goals">Goals</a>
+      <a href="#role">Role</a>
+      <a href="#tools">Tools</a>
+      <a href="#conclusions">Conclusions</a>
+    </div>
+    <span class="label" style="color:rgba(245,240,232,0.45)">Winter 2026</span>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" style="background:var(--cream2)" class="px-6 sm:px-12 lg:px-20 pt-16 pb-0 overflow-hidden">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center gap-4 mb-6 anim-1">
+        <span class="tag">Co-op Work Term Report</span>
+        <span class="label" style="color:var(--ink-60)">University of Guelph · Bachelor of Computing</span>
+      </div>
+
+      <h1 class="font-display leading-none anim-2" style="font-size:clamp(3.5rem,12vw,9rem); color:var(--green)">
+        Government<br/>IT Support
+      </h1>
+
+      <div class="flex flex-wrap items-baseline gap-x-6 gap-y-2 mt-4 mb-10 anim-3">
+        <span class="font-editorial italic text-2xl sm:text-3xl" style="color:var(--ink-60)">
+          A semester inside Ontario's technology backbone
+        </span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-0 border border-black/10 divide-x divide-black/10 mb-12 anim-4" style="max-width:28rem">
+        <div class="p-5 text-center">
+          <div class="stat-num">500<span style="color:var(--terra);font-size:2rem">+</span></div>
+          <p class="label mt-1" style="color:var(--ink-60)">Online Tickets</p>
+        </div>
+        <div class="p-5 text-center">
+          <div class="stat-num">200<span style="color:var(--terra);font-size:2rem">+</span></div>
+          <p class="label mt-1" style="color:var(--ink-60)">In-Person</p>
+        </div>
+        <div class="p-5 text-center">
+          <div class="stat-num">3</div>
+          <p class="label mt-1" style="color:var(--ink-60)">Days Saved</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- scrolling marquee -->
+    <div class="overflow-hidden border-t border-b border-black/10 py-2 -mx-6 sm:-mx-12 lg:-mx-20">
+      <div class="marquee-track">
+        <span class="marquee-item">Tech Lounge</span>
+        <span class="marquee-item">·</span>
+        <span class="marquee-item">IT Support</span>
+        <span class="marquee-item">·</span>
+        <span class="marquee-item">Government of Ontario</span>
+        <span class="marquee-item">·</span>
+        <span class="marquee-item">OPSSC</span>
+        <span class="marquee-item">·</span>
+        <span class="marquee-item">GovTechON</span>
+        <span class="marquee-item">·</span>
+        <span class="marquee-item">Tech Lounge</span>
+        <span class="marquee-item">·</span>
+        <span class="marquee-item">IT Support</span>
+        <span class="marquee-item">·</span>
+        <span class="marquee-item">Government of Ontario</span>
+        <span class="marquee-item">·</span>
+        <span class="marquee-item">OPSSC</span>
+        <span class="marquee-item">·</span>
+        <span class="marquee-item">GovTechON</span>
+        <span class="marquee-item">·</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABSTRACT -->
+  <section style="background:var(--cream)" class="px-6 sm:px-12 lg:px-20 py-20 max-w-6xl mx-auto">
+    <div class="reveal grid sm:grid-cols-3 gap-10 items-start">
+      <div>
+        <p class="label mb-3">01 — Abstract</p>
+        <div style="width:2.5rem; height:3px; background:var(--terra)"></div>
+      </div>
+      <div class="sm:col-span-2">
+        <p class="font-editorial italic text-2xl leading-relaxed mb-4" style="color:var(--green)">
+          What did a Computer Science student learn spending four months as the first line of defence for Ontario's government tech?
+        </p>
+        <p class="text-sm leading-relaxed" style="color:#5a5a5a">, I worked as an <strong class="font-medium" style="color:var(--ink)">OPSSC Co-op Support Officer</strong> with the Ministry of Public and Business Service Delivery and Procurement — Infrastructure Technology Services division. I resolved 500+ remote IT tickets, ran 200+ in-person sessions at Tech Lounge, mentored a new co-op student, and built training materials that cut onboarding by three days. This report reflects on those four months: what I set out to learn, what I actually learned, and what I'm carrying forward.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPLOYER -->
+  <section id="employer" style="background:var(--green)" class="px-6 sm:px-12 lg:px-20 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal mb-10">
+        <p class="label mb-2" style="color:rgba(245,240,232,0.45)">02 — Employer</p>
+        <h2 class="font-display text-5xl sm:text-6xl" style="color:#f5f0e8">Government of Ontario</h2>
+      </div>
+
+      <div class="reveal grid sm:grid-cols-2 gap-8">
+        <div class="space-y-4 text-sm leading-relaxed" style="color:rgba(245,240,232,0.7)">
+          <p>
+            The <strong style="color:#f5f0e8">Ministry of Public and Business Service Delivery and Procurement</strong> manages digital infrastructure for the entire province. Its <strong style="color:#f5f0e8">Infrastructure Technology Services (ITS)</strong> arm — branded as <strong style="color:#f5f0e8">GovTechON</strong> — employs technologists who partner with every ministry to build and maintain systems that serve millions of Ontarians daily.
+          </p>
+          <p>
+            The <strong style="color:#f5f0e8">Ontario Public Service Service Centre (OPSSC)</strong>, where I was placed, acts as the single point of contact for government employees needing technical help — a mission-critical function that keeps tens of thousands of civil servants productive across the province.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="p-5" style="background:rgba(245,240,232,0.06); border:1px solid rgba(245,240,232,0.12);">
+            <p class="label mb-1" style="color:var(--terra-lt)">Division</p>
+            <p class="font-medium" style="color:#f5f0e8">Infrastructure Technology Services</p>
+          </div>
+          <div class="p-5" style="background:rgba(245,240,232,0.06); border:1px solid rgba(245,240,232,0.12);">
+            <p class="label mb-1" style="color:var(--terra-lt)">Branch</p>
+            <p class="font-medium" style="color:#f5f0e8">Process & Operations — Field Services (OPSSC)</p>
+          </div>
+          <div class="p-5" style="background:rgba(245,240,232,0.06); border:1px solid rgba(245,240,232,0.12);">
+            <p class="label mb-1" style="color:var(--terra-lt)">Role</p>
+            <p class="font-medium" style="color:#f5f0e8">OPSSC Co-op Support Officer</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOALS -->
+  <section id="goals" class="px-6 sm:px-12 lg:px-20 py-20 max-w-6xl mx-auto">
+    <div class="reveal mb-12">
+      <p class="label mb-2">03 — Learning Goals</p>
+      <div class="flex items-end gap-6">
+        <h2 class="font-display text-5xl sm:text-6xl" style="color:var(--green)">Five Goals,<br/>All Achieved</h2>
+        <span class="font-editorial italic text-lg mb-2" style="color:var(--ink-60)">Winter 2026</span>
+      </div>
+      <hr class="rule mt-4" />
+    </div>
+
+    <div class="space-y-5">
+
+      <div class="card p-6 sm:p-8 reveal">
+        <div class="flex flex-col sm:flex-row gap-6">
+          <div class="sm:w-16 flex-shrink-0"><div class="goal-num">01</div></div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <span class="tag">Leadership</span>
+              <p class="label" style="color:var(--ink-60)">Professional & Ethical Behaviour</p>
+            </div>
+            <h3 class="font-editorial text-xl font-semibold mb-2" style="color:var(--green)">Mentoring & Training a New Co-op</h3>
+            <p class="text-sm leading-relaxed mb-4" style="color:var(--ink-60)">Developed leadership skills by guiding a new co-op student through onboarding, demonstrating ticket workflows, running regular check-ins, and sharing resources for recurring issues.</p>
+            <div class="pull-quote text-sm">Watching them handle tickets confidently and independently — without needing to ask — was the clearest measure of success.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6 sm:p-8 reveal" style="transition-delay:0.08s">
+        <div class="flex flex-col sm:flex-row gap-6">
+          <div class="sm:w-16 flex-shrink-0"><div class="goal-num">02</div></div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <span class="tag">Written Communication</span>
+              <p class="label" style="color:var(--ink-60)">Communicating</p>
+            </div>
+            <h3 class="font-editorial text-xl font-semibold mb-2" style="color:var(--green)">Creating Clear Documentation</h3>
+            <p class="text-sm leading-relaxed mb-4" style="color:var(--ink-60)">Wrote step-by-step troubleshooting guides, organized them for easy navigation, reviewed them with teammates, and kept them current as tools and processes evolved.</p>
+            <div class="pull-quote text-sm">Documentation cut repeated questions and gave the whole team a reliable reference — a compounding return on a few hours of writing.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6 sm:p-8 reveal" style="transition-delay:0.16s">
+        <div class="flex flex-col sm:flex-row gap-6">
+          <div class="sm:w-16 flex-shrink-0"><div class="goal-num">03</div></div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <span class="tag">Technological Literacy</span>
+              <p class="label" style="color:var(--ink-60)">Literacy</p>
+            </div>
+            <h3 class="font-editorial text-xl font-semibold mb-2" style="color:var(--green)">Deepening Tool Mastery</h3>
+            <p class="text-sm leading-relaxed mb-4" style="color:var(--ink-60)">Went beyond surface-level use of SDA Toolkit, Intune, Microsoft 365, and diagnostic tools — exploring advanced features, documenting useful steps, and sharing knowledge with teammates and new students.</p>
+            <div class="pull-quote text-sm">Confidence came naturally: by the end, I was the one others came to when they hit a wall.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6 sm:p-8 reveal" style="transition-delay:0.24s">
+        <div class="flex flex-col sm:flex-row gap-6">
+          <div class="sm:w-16 flex-shrink-0"><div class="goal-num">04</div></div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <span class="tag">Integrative Communication</span>
+              <p class="label" style="color:var(--ink-60)">Communicating</p>
+            </div>
+            <h3 class="font-editorial text-xl font-semibold mb-2" style="color:var(--green)">Recording Training Videos</h3>
+            <p class="text-sm leading-relaxed mb-4" style="color:var(--ink-60)">Produced training videos explaining common support tasks in plain language — accessible to both technical and non-technical viewers. Gathered feedback and updated content as processes changed.</p>
+            <div class="pull-quote text-sm">Visual walkthroughs became reusable team assets. New hires could watch instead of interrupt.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6 sm:p-8 reveal" style="transition-delay:0.32s">
+        <div class="flex flex-col sm:flex-row gap-6">
+          <div class="sm:w-16 flex-shrink-0"><div class="goal-num">05</div></div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <span class="tag">Problem Solving</span>
+              <p class="label" style="color:var(--ink-60)">Critical & Creative Thinking</p>
+            </div>
+            <h3 class="font-editorial text-xl font-semibold mb-2" style="color:var(--green)">Root-Cause Thinking</h3>
+            <p class="text-sm leading-relaxed mb-4" style="color:var(--ink-60)">Shifted from patching symptoms to systematically diagnosing root causes — using diagnostic logs, ticket pattern analysis, and documented solutions to prevent problems from recurring.</p>
+            <div class="pull-quote text-sm">Identifying patterns meant fewer people experienced the same problem twice. Prevention beats repair every time.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ROLE -->
+  <section id="role" style="background:var(--cream2)" class="px-6 sm:px-12 lg:px-20 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal mb-12">
+        <p class="label mb-2">04 — Role</p>
+        <h2 class="font-display text-5xl sm:text-6xl" style="color:var(--green)">What I Actually Did</h2>
+        <hr class="rule mt-4" />
+      </div>
+
+      <div class="reveal grid sm:grid-cols-2 gap-10 mb-14">
+        <div class="space-y-4 text-sm leading-relaxed" style="color:var(--ink-60)">
+          <p>
+            As <strong class="font-medium" style="color:var(--ink)">OPSSC Co-op Support Officer</strong>, I was the front line between government employees and their technology. My work split between two channels: inbound phone and remote support for <strong class="font-medium" style="color:var(--ink)">Tier 1 and Tier 2 tickets</strong>, and in-person assistance at <strong class="font-medium" style="color:var(--ink)">Tech Lounge</strong> — a walk-in drop centre where employees brought hardware, software, and connectivity problems directly to us.
+          </p>
+          <p>
+            Beyond reactive support I took on proactive work: mentoring an incoming co-op student, building documentation and training videos from scratch, and analyzing ticket patterns to propose lasting fixes rather than one-off patches.
+          </p>
+          <p>
+            The skills I needed spanned the full stack of enterprise IT — Microsoft environments, mobile device management, VPN, printing infrastructure, and the soft skill that ties it all together: explaining a technical fix to someone who just needs their day to work again.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="card p-5 flex gap-4 items-start">
+            <div class="w-9 h-9 rounded flex items-center justify-center flex-shrink-0 text-lg" style="background:var(--green); color:#f5f0e8">🎫</div>
+            <div>
+              <p class="font-medium text-sm" style="color:var(--green)">500+ Online Tickets Resolved</p>
+              <p class="text-xs leading-relaxed mt-1" style="color:var(--ink-60)">Phone and remote Tier 1 & 2 support — hardware, software, OS, mobile, and connectivity issues for government employees across Ontario.</p>
+            </div>
+          </div>
+          <div class="card p-5 flex gap-4 items-start">
+            <div class="w-9 h-9 rounded flex items-center justify-center flex-shrink-0 text-lg" style="background:var(--green); color:#f5f0e8">🛋️</div>
+            <div>
+              <p class="font-medium text-sm" style="color:var(--green)">200+ In-Person Tech Lounge Sessions</p>
+              <p class="text-xs leading-relaxed mt-1" style="color:var(--ink-60)">Walk-in drop centre where I diagnosed and resolved issues face-to-face, adapting quickly to a wide range of problems and people.</p>
+            </div>
+          </div>
+          <div class="card p-5 flex gap-4 items-start">
+            <div class="w-9 h-9 rounded flex items-center justify-center flex-shrink-0 text-lg" style="background:var(--terra); color:#f5f0e8">📚</div>
+            <div>
+              <p class="font-medium text-sm" style="color:var(--green)">Training Material That Saved 3 Onboarding Days</p>
+              <p class="text-xs leading-relaxed mt-1" style="color:var(--ink-60)">Created documentation and videos now embedded in the team's onboarding process — cutting new-hire ramp-up time by roughly three full days.</p>
+            </div>
+          </div>
+          <div class="card p-5 flex gap-4 items-start">
+            <div class="w-9 h-9 rounded flex items-center justify-center flex-shrink-0 text-lg" style="background:var(--terra); color:#f5f0e8">🤝</div>
+            <div>
+              <p class="font-medium text-sm" style="color:var(--green)">Mentored Incoming Co-op Student</p>
+              <p class="text-xs leading-relaxed mt-1" style="color:var(--ink-60)">Ran structured onboarding, demonstrated ticket workflows, held regular check-ins, and stepped back as they gained independence.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools" style="background:var(--cream)" class="px-6 sm:px-12 lg:px-20 py-20 max-w-6xl mx-auto">
+    <div class="reveal mb-10">
+      <p class="label mb-2">05 — Technologies</p>
+      <h2 class="font-display text-5xl sm:text-6xl" style="color:var(--green)">The Toolkit</h2>
+      <hr class="rule mt-4" />
+      <p class="text-sm mt-4 max-w-lg" style="color:#5a5a5a">Every platform, system, and device I worked with regularly — from ticketing and remote-access software to the physical hardware I serviced daily.</p>
+    </div>
+    <div class="reveal">
+      <p class="label mb-4" style="color:var(--terra)">Software & Platforms</p>
+      <div class="flex flex-wrap gap-2 mb-8">
+        <span class="tag">ESMT — Ticketing</span>
+        <span class="tag">IceBar — Calls</span>
+        <span class="tag">SDA Toolkit</span>
+        <span class="tag">Beyond Trust</span>
+        <span class="tag">Microsoft Intune</span>
+        <span class="tag">Microsoft 365</span>
+        <span class="tag">Power Apps</span>
+        <span class="tag">SharePoint</span>
+        <span class="tag">Global Protect VPN</span>
+        <span class="tag">GoNet</span>
+        <span class="tag">Check Master</span>
+        <span class="tag">Adobe Suite</span>
+      </div>
+      <p class="label mb-4" style="color:var(--terra)">Operating Systems & Devices</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="tag-outline">Windows OS</span>
+        <span class="tag-outline">macOS</span>
+        <span class="tag-outline">iOS</span>
+        <span class="tag-outline">Android</span>
+        <span class="tag-outline">Printers & Scanners</span>
+        <span class="tag-outline">Projectors</span>
+        <span class="tag-outline">LAN / WAN Hardware</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCLUSIONS -->
+  <section id="conclusions" style="background:var(--green)" class="px-6 sm:px-12 lg:px-20 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal mb-12">
+        <p class="label mb-2" style="color:rgba(245,240,232,0.45)">06 — Conclusions</p>
+        <h2 class="font-display text-5xl sm:text-6xl" style="color:#f5f0e8">What I'm Carrying Forward</h2>
+      </div>
+
+      <div class="reveal grid sm:grid-cols-3 gap-8 mb-12">
+        <div style="border-top:3px solid var(--terra); padding-top:1.5rem;">
+          <p class="font-editorial italic text-lg mb-3" style="color:rgba(245,240,232,0.9)">Empathy is technical.</p>
+          <p class="text-sm leading-relaxed" style="color:rgba(245,240,232,0.6)">Understanding what a non-technical user is actually experiencing — not just what they describe — is what makes IT support effective. No tool substitutes for it.</p>
+        </div>
+        <div style="border-top:3px solid var(--terra); padding-top:1.5rem;">
+          <p class="font-editorial italic text-lg mb-3" style="color:rgba(245,240,232,0.9)">Documentation compounds.</p>
+          <p class="text-sm leading-relaxed" style="color:rgba(245,240,232,0.6)">Every guide I wrote saved future time for multiple people. Writing things down is an investment in the whole team — one that pays out long after you've moved on.</p>
+        </div>
+        <div style="border-top:3px solid var(--terra); padding-top:1.5rem;">
+          <p class="font-editorial italic text-lg mb-3" style="color:rgba(245,240,232,0.9)">Root causes over band-aids.</p>
+          <p class="text-sm leading-relaxed" style="color:rgba(245,240,232,0.6)">The recurring tickets I resolved permanently freed up capacity for more meaningful work. Prevention always beats repair — in code and in support queues.</p>
+        </div>
+      </div>
+
+      <div class="reveal" style="border:1px solid rgba(245,240,232,0.15); padding:2rem;">
+        <p class="font-editorial italic text-xl leading-relaxed" style="color:rgba(245,240,232,0.8)">
+          "This work term pushed me far beyond the classroom version of IT. Four months of real pressure, real users, and real consequences sharpened skills no lecture could: thinking fast, communicating simply, staying calm when systems fail — and leaving something lasting behind."
+        </p>
+        <p class="label mt-4" style="color:var(--terra-lt)">— Ishnoor Kaur, Winter 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACKNOWLEDGMENTS -->
+  <section style="background:var(--cream)" class="px-6 sm:px-12 lg:px-20 py-16 max-w-6xl mx-auto">
+    <div class="reveal">
+      <p class="label mb-2">07 — Acknowledgments</p>
+      <h2 class="font-display text-4xl mb-6" style="color:var(--green)">Thank You</h2>
+      <hr class="rule mb-6" />
+      <p class="text-sm leading-relaxed max-w-2xl" style="color:#5a5a5a">
+        Thank you to my supervisor and the entire Field Services team at OPSSC for welcoming me, trusting me with real responsibility from day one, and creating an environment where learning happened naturally. Thank you to the incoming co-op student I mentored — your questions made me a better communicator. And thank you to the University of Guelph's Co-op program for building the bridge between the classroom and the real world.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-band px-6 sm:px-12 lg:px-20 py-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div>
+        <p class="font-display text-xl tracking-wide">Ishnoor Kaur</p>
+        <p class="text-xs mt-1" style="color:rgba(245,240,232,0.45)">Student ID 1226429 · University of Guelph · Bachelor of Computing · W-4 · Winter 2026</p>
+      </div>
+      <p class="text-xs" style="color:rgba(245,240,232,0.35); font-family:'Outfit',sans-serif">OPSSC Co-op Support Officer</p>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
